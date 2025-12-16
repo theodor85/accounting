@@ -1,0 +1,22 @@
+version: '3'
+
+services:
+
+  postgres:
+    image: postgres:18.1-alpine3.22
+    environment:
+      POSTGRES_PASSWORD: password
+      POSTGRES_USER: username
+      POSTGRES_DB: accounting_db
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    ports:
+      - "5432:5432"
+  
+  # redis: 
+  #   image: redis:7.4.2-alpine
+  #   ports:
+  #     - "6379:6379"
+
+volumes:
+  postgres_data:
