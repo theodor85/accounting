@@ -1,0 +1,16 @@
+<div class="space-y-2">
+  <% if local_assigns[:label] %>
+    <%= form.label field, label, class: "block text-sm font-medium text-slate-300" %>
+  <% end %>
+  <div class="relative">
+    <% if local_assigns[:icon] %>
+      <div class="pointer-events-none absolute inset-y-0 left-0 flex items-center pl-3">
+        <%= icon %>
+      </div>
+    <% end %>
+    <%= yield %>
+  </div>
+  <% if local_assigns[:hint] %>
+    <p class="text-xs text-slate-500"><%= hint %></p>
+  <% end %>
+</div>
